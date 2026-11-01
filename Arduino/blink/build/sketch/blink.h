@@ -1,4 +1,4 @@
-#line 1 "/home/kasper/Documents/temp/ardu/test/blink.h"
+#line 1 "/home/kasper/Documents/templates/Arduino/blink/blink.h"
 #ifndef BLINK_H
 #define BLINK_H
 

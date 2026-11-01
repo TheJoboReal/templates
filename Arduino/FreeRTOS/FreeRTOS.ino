@@ -23,7 +23,6 @@ void serialTask(void *parameter) {
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
-
 void setup() {
     Serial.begin(115200);
 

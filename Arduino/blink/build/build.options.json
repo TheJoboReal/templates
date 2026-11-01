@@ -1,9 +1,9 @@
 {
   "additionalFiles": "../..,../..",
-  "compiler.optimization_flags": "-Os",
+  "compiler.optimization_flags": "",
   "customBuildProperties": "",
-  "fqbn": "esp32:esp32:uPesy_wroom:DebugLevel=none,UploadSpeed=921600,PartitionScheme=default,CPUFreq=240,FlashMode=qio,FlashFreq=80,EraseFlash=all",
-  "hardwareFolders": "/home/kasper/.arduino15/packages/esp32/hardware/esp32/3.3.12,/home/kasper/.arduino15/packages/esp32/hardware/esp32/3.3.12",
+  "fqbn": "esp8266:esp8266:generic:baud=115200,CrystalFreq=26,eesz=4M2M,led=2,FlashMode=qio,FlashFreq=40,xtal=80",
+  "hardwareFolders": "/home/kasper/.arduino15/packages/esp8266/hardware/esp8266/3.1.2,/home/kasper/.arduino15/packages/esp8266/hardware/esp8266/3.1.2",
   "otherLibrariesFolders": "/home/kasper/Arduino/libraries",
-  "sketchLocation": "/home/kasper/Documents/temp/ardu/test"
+  "sketchLocation": "/home/kasper/Documents/templates/Arduino/blink"
 }
