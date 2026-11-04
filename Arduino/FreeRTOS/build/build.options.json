@@ -1,9 +1,0 @@
-{
-  "additionalFiles": "../..,../..",
-  "compiler.optimization_flags": "-Os",
-  "customBuildProperties": "",
-  "fqbn": "esp32:esp32:esp32da:FlashSize=4M,EventsCore=0,DebugLevel=none,LoopCore=1,UploadSpeed=115200,PartitionScheme=default,CPUFreq=240,FlashMode=qio,FlashFreq=40,EraseFlash=all",
-  "hardwareFolders": "/home/kasper/.arduino15/packages/esp32/hardware/esp32/3.3.12,/home/kasper/.arduino15/packages/esp32/hardware/esp32/3.3.12",
-  "otherLibrariesFolders": "/home/kasper/Arduino/libraries",
-  "sketchLocation": "/home/kasper/Documents/templates/Arduino/FreeRTOS"
-}

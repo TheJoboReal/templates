@@ -1,11 +1,11 @@
-#include <Arduino.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include <Arduino.h>
 
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
 #include "android_l_battery_64_64_28f.h"
 #include "checklist_64_64_28f.h"
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
 
 // Change to your board's LED pin
 #define LED_PIN 2
@@ -16,98 +16,93 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 // [BEGIN lopaka generated]
 void updateAnimations() {
-    checklist_64_64_28f_frame = millis() / 42 % 28;
-    android_l_battery_64_64_28f_frame = millis() / 42 % 28;
+  checklist_64_64_28f_frame = millis() / 42 % 28;
+  android_l_battery_64_64_28f_frame = millis() / 42 % 28;
 }
 
 void drawAnimation_checklist_64_64_28f(void) {
-    display.fillRect(57, 1, 64, 64, 0);
-    display.drawBitmap(57, 1, checklist_64_64_28f_frames[checklist_64_64_28f_frame], 64, 64, 1);
-    display.display();
+  display.fillRect(57, 1, 64, 64, 0);
+  display.drawBitmap(
+      57, 1, checklist_64_64_28f_frames[checklist_64_64_28f_frame], 64, 64, 1);
+  display.display();
 }
 
 void drawAnimation_android_l_battery_64_64_28f(void) {
-    display.fillRect(-8, -1, 64, 64, 0);
-    display.drawBitmap(-8, -1, android_l_battery_64_64_28f_frames[android_l_battery_64_64_28f_frame], 64, 64, 1);
-    display.display();
+  display.fillRect(-8, -1, 64, 64, 0);
+  display.drawBitmap(
+      -8, -1,
+      android_l_battery_64_64_28f_frames[android_l_battery_64_64_28f_frame], 64,
+      64, 1);
+  display.display();
 }
 
 void drawScreen_1(void) {
-    display.clearDisplay();
-    display.display();
+  display.clearDisplay();
+  display.display();
 }
 // [END lopaka generated]
 
 void blinkTask(void *parameter) {
-    pinMode(LED_PIN, OUTPUT);
+  pinMode(LED_PIN, OUTPUT);
 
-    while (true) {
-        digitalWrite(LED_PIN, HIGH);
-        vTaskDelay(pdMS_TO_TICKS(500));
+  while (true) {
+    digitalWrite(LED_PIN, HIGH);
+    vTaskDelay(pdMS_TO_TICKS(500));
 
-        digitalWrite(LED_PIN, LOW);
-        vTaskDelay(pdMS_TO_TICKS(500));
-    }
+    digitalWrite(LED_PIN, LOW);
+    vTaskDelay(pdMS_TO_TICKS(500));
+  }
 }
 
 void animationTask(void *parameter) {
 
-    drawScreen_1();
+  drawScreen_1();
 
-    while (true) {
-      updateAnimations();
-      drawAnimation_checklist_64_64_28f();
-      drawAnimation_android_l_battery_64_64_28f();
-    }
+  while (true) {
+    updateAnimations();
+    drawAnimation_checklist_64_64_28f();
+    drawAnimation_android_l_battery_64_64_28f();
+  }
 }
 
 void serialTask(void *parameter) {
-    while (true) {
-        Serial.println("Hello from FreeRTOS!");
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
+  while (true) {
+    Serial.println("Hello from FreeRTOS!");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+  }
 }
 
 void setup() {
-    Serial.begin(115200);
+  Serial.begin(115200);
 
-    Wire.begin(5, 4);
+  Wire.begin(5, 4);
 
-    if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, false, false)) {
-      Serial.println(F("SSD130664 allocation failed"));
-      for(;;);
-    }
-    delay(2000); // Pause for 2 seconds
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, false, false)) {
+    Serial.println(F("SSD130664 allocation failed"));
+    for (;;)
+      ;
+  }
+  delay(2000); // Pause for 2 seconds
 
+  xTaskCreate(blinkTask, // Function
+              "Blink",   // Name
+              2048,      // Stack size in bytes on ESP32
+              NULL,      // Parameters
+              1,         // Priority
+              NULL       // Task handle
+  );
 
-    xTaskCreate(
-        blinkTask,    // Function
-        "Blink",      // Name
-        2048,         // Stack size in bytes on ESP32
-        NULL,         // Parameters
-        1,            // Priority
-        NULL          // Task handle
-    );
+  xTaskCreate(animationTask,    // Function
+              "animation Task", // Name
+              2048,             // Stack size in bytes on ESP32
+              NULL,             // Parameters
+              5,                // Priority
+              NULL              // Task handle
+  );
 
-    xTaskCreate(
-        animationTask,    // Function
-        "animation Task",      // Name
-        2048,         // Stack size in bytes on ESP32
-        NULL,         // Parameters
-        5,            // Priority
-        NULL          // Task handle
-    );
-
-    xTaskCreate(
-        serialTask,
-        "Serial",
-        2048,
-        NULL,
-        1,
-        NULL
-    );
+  xTaskCreate(serialTask, "Serial", 2048, NULL, 1, NULL);
 }
 
 void loop() {
-    // Arduino's loop also runs in a FreeRTOS task.
+  // Arduino's loop also runs in a FreeRTOS task.
 }
